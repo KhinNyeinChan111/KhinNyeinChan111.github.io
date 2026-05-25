@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khin Nyein Chan — Writer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a18;
+      --muted: #6b6b66;
+      --faint: #e8e6df;
+      --bg: #faf9f6;
+      --accent: #b85c2c;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── layout ── */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── nav ── */
+    nav {
+      padding: 2.5rem 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--ink); }
+
+    /* ── hero ── */
+    .hero {
+      padding: 7rem 0 5rem;
+      border-bottom: 1px solid var(--faint);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── substack cta ── */
+    .cta-section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--faint);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .substack-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2rem 2.2rem;
+      border: 1px solid var(--faint);
+      border-radius: 4px;
+      background: #fff;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.18s;
+    }
+
+    .substack-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-text p:first-child {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-text p:last-child {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card-arrow {
+      font-size: 1.6rem;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .substack-card:hover .card-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    /* ── about ── */
+    .about-section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--faint);
+    }
+
+    .about-section p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.85;
+    }
+
+    .about-section p + p { margin-top: 1.2rem; }
+
+    /* ── footer ── */
+    footer {
+      padding: 3rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    /* ── fade in ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    .hero h1      { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-sub     { animation: fadeUp 0.6s 0.2s ease both; }
+    .cta-section  { animation: fadeUp 0.6s 0.3s ease both; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav>
+      <a class="logo" href="#">Khin Nyein Chan</a>
+      <a class="nav-link" href="https://chan111.substack.com/?r=41yns6&utm_campaign=profile&utm_medium=profile-page" target="_blank" rel="noopener">Substack ↗</a>
+    </nav>
+
+    <section class="hero">
+      <p class="hero-eyebrow">Writer</p>
+      <h1>Words that<br /><em>hold weight.</em></h1>
+      <p class="hero-sub">I write about the things that stay with you — ideas, observations, and the quiet spaces between.</p>
+    </section>
+
+    <section class="cta-section">
+      <p class="section-label">Reading</p>
+      <a class="substack-card" href="https://chan111.substack.com/?r=41yns6&utm_campaign=profile&utm_medium=profile-page" target="_blank" rel="noopener">
+        <div class="card-text">
+          <p>Read on Substack</p>
+          <p>Essays and stories, straight to your inbox.</p>
+        </div>
+        <div class="card-arrow">↗</div>
+      </a>
+    </section>
+
+    <section class="about-section">
+      <p class="section-label">About</p>
+      <p>I'm Khin Nyein Chan — a writer drawn to the textures of everyday life and the ideas we carry without quite naming them.</p>
+      <p>This is a small corner of the internet where my work lives. The real conversation happens on Substack.</p>
+    </section>
+
+    <footer>
+      <span>© 2026 Khin Nyein Chan</span>
+      <a href="https://chan111.substack.com/?r=41yns6&utm_campaign=profile&utm_medium=profile-page" target="_blank" rel="noopener">Substack</a>
+    </footer>
+
+  </div>
+</body>
+</html>
